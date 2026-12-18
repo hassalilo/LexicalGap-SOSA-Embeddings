@@ -1,0 +1,46 @@
+{
+  "heatmap": {
+    "gold_sims": {
+      "HomeAppliance|MedicalDevice": 0.452,
+      "EnergyMeter|PatientMonitor": 0.442,
+      "InsulinPump|Thermostat": 0.377,
+      "BodyTemperature|RoomTemperature": 0.782,
+      "ConsumptionReading|VitalReading": 0.495,
+      "ClinicalMeasurementProtocol|ElectricityGridProcedure": 0.553
+    },
+    "gold_sim_min": 0.377,
+    "gold_sim_max": 0.782,
+    "blocked_mean": 0.251,
+    "blocked_max": 0.539,
+    "kept_mean": 0.483,
+    "blocked_share_pct": 84,
+    "n_cells": 64,
+    "blocked_above_weakest_gold": 6
+  },
+  "worked_examples": [
+    {
+      "source": "EnergyMeter",
+      "rival": "EnergyLoadRate",
+      "gold": "PlantSensorUnit",
+      "sim_rival": 0.638,
+      "sim_gold": 0.627,
+      "margin": 0.011
+    },
+    {
+      "source": "Thermostat",
+      "rival": "ProcessTemperature",
+      "gold": "ControlValve",
+      "sim_rival": 0.544,
+      "sim_gold": 0.535,
+      "margin": 0.009
+    },
+    {
+      "source": "MedicalDevice",
+      "rival": "EnergyMeter",
+      "gold": "HomeAppliance",
+      "sim_rival": 0.456,
+      "sim_gold": 0.452,
+      "margin": 0.004
+    }
+  ]
+}

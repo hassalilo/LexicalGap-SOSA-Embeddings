@@ -1,0 +1,6 @@
+scenario,gold,direct,bridge,vector,annotation,embedding,hybrid,embedding-en
+Scenario 1: Home->Industry,6,0/1,4/6,4/7,5/7,4/5,6/8,6/7
+Scenario 2: Agri->City,4,0/1,4/7,3/5,4/6,3/7,4/8,3/7
+Scenario 3: Health->HomeCare,6,2/2,5/6,6/7,6/7,4/6,6/7,4/6
+Scenario 4: Mfg->SupplyChain,5,0/0,3/5,3/5,4/6,2/4,5/7,2/4
+Scenario 5: Auto->City,6,0/1,5/8,4/7,5/7,4/7,6/9,3/7

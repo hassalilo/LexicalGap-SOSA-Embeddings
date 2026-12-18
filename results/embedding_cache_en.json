@@ -1,0 +1,9 @@
+{
+  "model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "languages": [
+    "en"
+  ],
+  "corpus_hash": "45549bbbff9764afa06d12549f814d0657d80c273c842007edbab6cbf857bdf6",
+  "encode_seconds": 7.93,
+  "n_classes": 60
+}

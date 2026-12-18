@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the software and the accompanying paper."
+title: >-
+  Closing the Lexical Gap: Hybrid SOSA-Gated Sentence Embeddings for
+  Cross-Domain IoT Ontology Mediation -- Replication Package
+version: 1.0.0
+date-released: 2026-12-19
+repository-code: "https://github.com/hassalilo/LexicalGap-SOSA-Embeddings"
+license: MIT
+type: code
+keywords:
+  - IoT
+  - semantic mediation
+  - ontology alignment
+  - sentence embeddings
+  - SOSA
+  - reproducibility
+authors:
+  - family-names: Hassaoui
+    given-names: Ali
+  - family-names: Atmani
+    given-names: Mouloud
+  - family-names: Amad
+    given-names: Mourad
+references:
+  - type: software
+    title: >-
+      Semantic Mediation Framework for Interoperable IoT Data Fusion Across
+      Heterogeneous Domains
+    version: 1.0.2
+    repository-code: "https://github.com/hassalilo/SemanticMediationFramework"
+    doi: 10.5281/zenodo.24699076
+    notes: >-
+      Imported unmodified by this package; it provides the ontologies, the
+      reference alignments and the scoring harness.

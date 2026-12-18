@@ -1,0 +1,10 @@
+{
+  "model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "corpus_hash": "4335466856787ee1262e0d08cae7942be1218f8d017a4059c8e02e3f0072035b",
+  "encode_seconds": 10.087,
+  "n_classes": 60
+}

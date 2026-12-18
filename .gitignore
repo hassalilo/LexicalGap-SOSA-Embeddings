@@ -1,0 +1,25 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Manuscript drafts, build artefacts and submission package (not part of the code release)
+paper/*
+!paper/audit_numbers.py
+submission_*
+*.zip
+
+# Private correspondence and local packaging tooling
+SOUMISSION_*
+MAIL_*
+*_RAPPORT*
+make_overleaf_zip.py
+
+# Local working folders and OS metadata
+_ovl_tmp/*.log
+*.aux
+*.synctex.gz
+*-preview.png
+.DS_Store
+Thumbs.db
