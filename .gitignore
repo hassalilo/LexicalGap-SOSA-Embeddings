@@ -9,10 +9,11 @@ paper/*
 submission_*
 *.zip
 
-# Private correspondence and local packaging tooling
+# Private correspondence, deposit working files and local packaging tooling
 SOUMISSION_*
 MAIL_*
 *_RAPPORT*
+zenodo_upload/
 make_overleaf_zip.py
 
 # Local working folders and OS metadata

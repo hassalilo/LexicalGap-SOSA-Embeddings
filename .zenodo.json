@@ -1,0 +1,38 @@
+{
+  "title": "Closing the Lexical Gap: Hybrid SOSA-Gated Sentence Embeddings for Cross-Domain IoT Ontology Mediation -- Replication Package",
+  "short_description": "Code and result tables that reproduce every number of the paper \"Closing the Lexical Gap\", including the 110-check harness equivalence test against the unmodified ICAITC 2026 Semantic Mediation Framework.",
+  "creators": [
+    {
+      "name": "HASSAOUI, Ali"
+    },
+    {
+      "name": "ATMANI, Mouloud"
+    },
+    {
+      "name": "AMAD, Mourad"
+    }
+  ],
+  "description": "This release is the software replication package accompanying the manuscript \"Closing the Lexical Gap: Hybrid SOSA-Gated Sentence Embeddings for Cross-Domain IoT Ontology Mediation\" (A. Hassaoui, M. Atmani, M. Amad), submitted to Expert Systems with Applications.\n\nIt adds two mediation mechanisms to the Semantic Mediation Framework (SMF, ICAITC 2026, DOI 10.5281/zenodo.24699076): a dense multilingual sentence-embedding matcher (paraphrase-multilingual-MiniLM-L12-v2) and a hybrid matcher that combines the SMF W3C SOSA bridge-ontology gate with embedding-based candidate ranking. SMF is imported unmodified, so the benchmark (7 domain ontologies, 60 classes, 5 cross-domain scenarios, 27 expert-authored skos:closeMatch gold pairs) and the scoring protocol are identical to the companion paper.\n\nThe package contains the matchers, the committed embedding caches, every result table cited in the paper, the figure generators, and validate_harness.py, which asserts that the hybrid code path reproduces the published SMF 'vector' and 'bridge' alignments exactly (110 scenario-threshold checks). Expected headline result: hybrid F1 0.818 at 0.4 % of the direct-mapping overhead, versus 0.690 for TF-IDF and 0.607 for ungated embeddings.\n\nSee README.md for installation and for the exact commands that regenerate all tables and figures.",
+  "keywords": [
+    "IoT",
+    "semantic mediation",
+    "ontology alignment",
+    "sentence embeddings",
+    "SOSA",
+    "lexical gap",
+    "reproducibility",
+    "replication package"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "language": "eng",
+  "access_right": "open",
+  "version": "v1.0.1",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24699076",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}
