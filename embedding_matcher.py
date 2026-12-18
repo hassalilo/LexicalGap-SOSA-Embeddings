@@ -37,8 +37,9 @@ _HERE = Path(__file__).resolve()
 def _find_smf():
     """First folder that actually holds the SMF harness.
 
-    Order: $SMF_ROOT, a checkout vendored in this project, then any sibling
-    folder of this project, so a plain `git clone` next to it is enough.
+    Order: $SMF_ROOT, a checkout vendored in this project, then the folders
+    next to this project and their subfolders, so a plain `git clone` of SMF
+    beside this repository is enough.
     """
     candidates = []
     env = os.environ.get("SMF_ROOT")
@@ -47,8 +48,8 @@ def _find_smf():
     candidates.append(_HERE.parent / "SemanticMediationFramework")
     grandparent = _HERE.parent.parent
     if grandparent.is_dir():
-        candidates += [d / "SemanticMediationFramework"
-                       for d in sorted(grandparent.iterdir()) if d.is_dir()]
+        candidates += [p for d in sorted(grandparent.iterdir()) if d.is_dir()
+                       for p in (d, d / "SemanticMediationFramework")]
     for candidate in candidates:
         if (candidate / "mediation_approaches.py").exists():
             return candidate

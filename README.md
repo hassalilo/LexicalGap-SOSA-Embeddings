@@ -34,19 +34,22 @@ workdir/
 └── LexicalGap-SOSA-Embeddings/     # this repository
 ```
 
-## Self-tests (run these first, they need no model download)
+## Self-test (needs no model download)
 
 ```bash
-python validate_harness.py       # hybrid port == SMF 'vector' and 'bridge'
-python paper/audit_numbers.py    # every number in the paper vs results/*.csv
+python validate_harness.py
 ```
 
-Expected output, reproduced on the committed data:
+Expected output on the committed data:
 
 ```
 PASS: 110 scenario-threshold checks, hybrid port is byte-identical to SMF 'vector' and 'bridge'.
-56/56 checks passed
 ```
+
+That test is what licenses every comparison in the paper: the `hybrid` code path, run
+with the SMF TF-IDF matcher and the gate switched off, must return exactly the SMF
+`vector` alignment, and with the gate and the bridge matcher exactly the SMF `bridge`
+alignment — for all five scenarios at all eleven reference thresholds, hence 110 checks.
 
 ## Full replay
 
@@ -58,7 +61,6 @@ PASS: 110 scenario-threshold checks, hybrid port is byte-identical to SMF 'vecto
 | 4 | `embedding_error_analysis.py` | `results/embedding_error_analysis.csv` |
 | 5 | `paper_figures.py` | `fig_pipeline`, `fig_ablation2x2`, `fig_heatmap` + `paper_figure_stats.json` |
 | 6 | `tradeoff_figure_embeddings.py` | `fig_tradeoff_embeddings.{pdf,png}` |
-| 7 | `paper/audit_numbers.py` | the 56 numeric consistency checks of the manuscript |
 
 Step 2 encodes the 60 class surfaces with `paraphrase-multilingual-MiniLM-L12-v2`
 (≈100 MB download on first use, CPU inference ≈11 s for the whole corpus). The vectors
@@ -68,7 +70,7 @@ download; the cache is validated against a SHA-256 hash of the corpus before use
 
 ## Numbers this package reproduces
 
-From `results/embedding_results.csv` (the values audited in step 7):
+From `results/embedding_results.csv`:
 
 | approach | threshold | precision | recall | F1 | overhead vs direct |
 |----------|-----------|-----------|--------|------|--------------------|
@@ -78,10 +80,15 @@ From `results/embedding_results.csv` (the values audited in step 7):
 | embedding (ungated) | 0.05 | 0.586 | 0.630 | 0.607 | 2.2 % |
 | **hybrid (SOSA gate + embeddings)** | 0.05 | 0.692 | 1.000 | **0.818** | **0.4 %** |
 
-Three findings are load-bearing, and each is audited rather than asserted: dense
-embeddings alone *lose* to TF-IDF (0.607 vs 0.690); the SOSA gate alone buys +0.022
-while on dense vectors it buys +0.211; and F1 stays flat across gate thresholds
-0.05–0.35, so the result is not a tuned operating point.
+Three findings are load-bearing, and all three are recomputed from the committed tables
+(`embedding_results.csv`, `embedding_sensitivity.csv`): dense embeddings alone *lose* to
+TF-IDF (0.607 vs 0.690); the SOSA gate alone buys +0.022 while on dense vectors it buys
++0.211; and F1 stays flat across gate thresholds 0.05–0.35, so the result is not a tuned
+operating point.
+
+The manuscript-level audit (56 checks tying every number in the prose to these tables)
+runs against the LaTeX source, so it is kept out of the code release; the tables above
+are the same values it compares.
 
 ## Data availability
 

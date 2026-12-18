@@ -6,7 +6,6 @@ venv/
 
 # Manuscript drafts, build artefacts and submission package (not part of the code release)
 paper/*
-!paper/audit_numbers.py
 submission_*
 *.zip
 
