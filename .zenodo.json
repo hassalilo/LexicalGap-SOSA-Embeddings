@@ -3,7 +3,8 @@
   "short_description": "Code and result tables that reproduce every number of the paper \"Closing the Lexical Gap\", including the 110-check harness equivalence test against the unmodified ICAITC 2026 Semantic Mediation Framework.",
   "creators": [
     {
-      "name": "HASSAOUI, Ali"
+      "name": "HASSAOUI, Ali",
+      "orcid": "0009-0001-8449-5412"
     },
     {
       "name": "ATMANI, Mouloud"
